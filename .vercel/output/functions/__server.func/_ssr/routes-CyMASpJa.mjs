@@ -1,7 +1,7 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { K as require_react, b as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
+import { It as require_react, b as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { a as Settings, c as Plus, d as ChevronLeft, f as Check, i as Trash2, l as Flame, n as Upload, o as Search, s as RotateCcw, t as X, u as Download } from "../_libs/lucide-react.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-BGLQlOrt.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-CyMASpJa.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var DAYS = [
@@ -534,9 +534,10 @@ function Ember() {
 		savePlan(plan);
 	}, [plan, ready]);
 	(0, import_react.useEffect)(() => {
-		const id = window.setInterval(() => setNow(nowMinutes()), 3e4);
-		return () => window.clearInterval(id);
-	}, []);
+		if (!window.matchMedia("(pointer: fine)").matches) return;
+		document.documentElement.classList.add("ember-cursor");
+		return () => document.documentElement.classList.remove("ember-cursor");
+	}, [ready]);
 	const today = todayIndex();
 	const day = plan.days[selected];
 	const tasks = (0, import_react.useMemo)(() => {
@@ -668,8 +669,9 @@ function Ember() {
 	});
 	const current = day.tasks.find((t) => isNow(t, now));
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "min-h-full bg-bg text-fg",
+		className: "min-h-full bg-bg text-fg pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]",
 		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cursor, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
 				className: "border-b border-line bg-surface",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -677,7 +679,7 @@ function Ember() {
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-3",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "grid size-10 place-items-center rounded-2xl bg-accent text-white",
+							className: "flame-mark grid size-10 place-items-center rounded-2xl bg-accent text-white",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Flame, { className: "size-5" })
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "text-xs tracking-widest text-muted",
@@ -745,7 +747,7 @@ function Ember() {
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: `h-1.5 w-10 overflow-hidden rounded-full ${on ? "bg-white/25" : "bg-raised"}`,
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: `block h-full ${on ? "bg-white" : "bg-accent"}`,
+											className: `week-fill block h-full ${on ? "bg-white" : "bg-accent"}`,
 											style: { width: `${pct}%` }
 										})
 									})
@@ -754,7 +756,7 @@ function Ember() {
 						})
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-					className: "ember-in space-y-4",
+					className: "day-swap space-y-4",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex flex-wrap items-end justify-between gap-3",
@@ -798,7 +800,7 @@ function Ember() {
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "h-1.5 overflow-hidden rounded-full bg-raised",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "h-full bg-accent transition-[width] duration-300",
+								className: "progress-fill h-full bg-accent",
 								style: { width: `${stats.pct}%` }
 							})
 						}),
@@ -828,19 +830,20 @@ function Ember() {
 							children: tasks.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", {
 								className: "rounded-card border border-dashed border-line-strong px-4 py-10 text-center text-muted",
 								children: "کاری با این فیلتر پیدا نشد."
-							}) : tasks.map((task) => {
+							}) : tasks.map((task, i) => {
 								const done = !!plan.done[task.id];
 								const live = isNow(task, now);
 								const checkable = task.category !== "sleep";
 								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
-									className: `flex items-stretch gap-3 rounded-card border bg-surface p-3 ${live ? "border-accent" : "border-line"} ${done ? "opacity-60" : ""}`,
+									className: `task-row flex items-stretch gap-3 rounded-card border bg-surface p-3 ${live ? "is-live border-accent" : "border-line"} ${done ? "opacity-60" : ""}`,
+									style: { animationDelay: `${Math.min(i, 8) * 40}ms` },
 									children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 											type: "button",
 											disabled: !checkable,
 											onClick: () => checkable && toggle(task.id),
 											"aria-label": done ? "برداشتن تیک" : "انجام شد",
-											className: `grid size-11 shrink-0 place-items-center rounded-2xl border ${done ? "border-accent bg-accent text-white" : "border-line-strong bg-raised text-transparent"} disabled:opacity-40`,
+											className: `check-box grid size-11 shrink-0 place-items-center rounded-2xl border ${done ? "is-on border-accent bg-accent text-white" : "border-line-strong bg-raised text-transparent"} disabled:opacity-40`,
 											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "size-5" })
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -904,7 +907,7 @@ function Ember() {
 							})]
 						})
 					]
-				})]
+				}, selected)]
 			}),
 			editor ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Editor, {
 				dayName: DAYS[editor.day].name,
@@ -917,58 +920,116 @@ function Ember() {
 			settings ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Sheet, {
 				title: "تنظیمات",
 				onClose: () => setSettings(false),
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "space-y-2",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RowBtn, {
-							icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "size-4" }),
-							label: "پاک کردن تیک‌های امروز",
-							onClick: () => clearChecks("day")
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RowBtn, {
-							icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "size-4" }),
-							label: "پاک کردن تیک‌های هفته",
-							onClick: () => clearChecks("week")
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RowBtn, {
-							icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "size-4" }),
-							label: "خروجی گرفتن",
-							onClick: exportFile
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-							className: "flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-2xl border border-line px-4 text-sm hover:bg-raised",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "size-4" }),
-								"بازیابی از فایل",
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-									type: "file",
-									accept: "application/json",
-									className: "hidden",
-									onChange: (e) => {
-										const f = e.target.files?.[0];
-										if (f) importFile(f);
-										e.target.value = "";
-									}
-								})
-							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RowBtn, {
-							icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "size-4" }),
-							label: "بازگشت به برنامهٔ اصلی",
-							danger: true,
-							onClick: () => {
-								update(createDefaultPlan());
-								setMsg("برنامه به حالت اصلی برگشت.");
-							}
-						})
-					]
-				}), msg ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "mt-4 text-center text-sm text-ok",
-					children: msg
-				}) : null]
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "mb-4 text-sm leading-relaxed text-muted",
+						children: "روی آیفون، در سافاری دکمهٔ اشتراک را بزن و «Add to Home Screen» را انتخاب کن. آیکون شعله روی صفحهٔ اصلی می‌نشیند و برنامه تمام‌صفحه باز می‌شود."
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-2",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RowBtn, {
+								icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "size-4" }),
+								label: "پاک کردن تیک‌های امروز",
+								onClick: () => clearChecks("day")
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RowBtn, {
+								icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "size-4" }),
+								label: "پاک کردن تیک‌های هفته",
+								onClick: () => clearChecks("week")
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RowBtn, {
+								icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "size-4" }),
+								label: "خروجی گرفتن",
+								onClick: exportFile
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+								className: "flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-2xl border border-line px-4 text-sm hover:bg-raised",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "size-4" }),
+									"بازیابی از فایل",
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										type: "file",
+										accept: "application/json",
+										className: "hidden",
+										onChange: (e) => {
+											const f = e.target.files?.[0];
+											if (f) importFile(f);
+											e.target.value = "";
+										}
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RowBtn, {
+								icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "size-4" }),
+								label: "بازگشت به برنامهٔ اصلی",
+								danger: true,
+								onClick: () => {
+									update(createDefaultPlan());
+									setMsg("برنامه به حالت اصلی برگشت.");
+								}
+							})
+						]
+					}),
+					msg ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "mt-4 text-center text-sm text-ok",
+						children: msg
+					}) : null
+				]
 			}) : null
 		]
 	});
+}
+function Cursor() {
+	const dot = (0, import_react.useRef)(null);
+	const ring = (0, import_react.useRef)(null);
+	const hot = (0, import_react.useRef)(false);
+	(0, import_react.useEffect)(() => {
+		if (!window.matchMedia("(pointer: fine)").matches) return;
+		const pos = {
+			x: -40,
+			y: -40
+		};
+		const lag = {
+			x: -40,
+			y: -40
+		};
+		let frame = 0;
+		const place = (el, x, y) => {
+			if (el) el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+		};
+		const loop = () => {
+			lag.x += (pos.x - lag.x) * .18;
+			lag.y += (pos.y - lag.y) * .18;
+			place(ring.current, lag.x, lag.y);
+			frame = requestAnimationFrame(loop);
+		};
+		const move = (e) => {
+			pos.x = e.clientX;
+			pos.y = e.clientY;
+			place(dot.current, pos.x, pos.y);
+			const next = Boolean(e.target?.closest("button, a, input, textarea, label"));
+			if (next !== hot.current) {
+				hot.current = next;
+				ring.current?.classList.toggle("is-hot", next);
+			}
+		};
+		frame = requestAnimationFrame(loop);
+		window.addEventListener("pointermove", move);
+		return () => {
+			cancelAnimationFrame(frame);
+			window.removeEventListener("pointermove", move);
+		};
+	}, []);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		ref: ring,
+		className: "ember-cursor-ring",
+		style: { transform: "translate3d(-40px,-40px,0)" }
+	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		ref: dot,
+		className: "ember-cursor-dot",
+		style: { transform: "translate3d(-40px,-40px,0)" }
+	})] });
 }
 function RowBtn({ icon, label, onClick, danger }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -980,14 +1041,14 @@ function RowBtn({ icon, label, onClick, danger }) {
 }
 function Sheet({ title, onClose, children }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "fixed inset-0 z-40 grid items-end justify-center bg-black/70 p-0 sm:items-center sm:p-6",
+		className: "ember-backdrop fixed inset-0 z-40 grid items-end justify-center bg-black/70 p-0 sm:items-center sm:p-6",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 			type: "button",
 			"aria-label": "بستن",
 			className: "absolute inset-0",
 			onClick: onClose
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "relative z-10 w-full max-w-md rounded-t-3xl border border-line bg-surface p-5 sm:rounded-3xl",
+			className: "ember-sheet relative z-10 w-full max-w-md rounded-t-3xl border border-line bg-surface p-5 sm:rounded-3xl",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "mb-4 flex items-center justify-between",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
